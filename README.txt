@@ -57,3 +57,12 @@ change the text, save, and upload the changed file again.
 
 The "Вэбээр бүртгүүлэх" button (index.html and about.html) points to the
 web app sign-in page. If a direct sign-up link exists, put it there.
+
+
+CHANGES 4 Dec 2026
+------------------
+- Favicon (favicon.ico, assets/favicon.svg, apple-touch-icon, icon-512)
+- Open Graph / Twitter share tags on all pages + assets/og-image.png
+  (share URLs assume the site lives at https://moneymarket.mn/ —
+   change BASE in the <head> tags if the domain is different)
+- Facebook and Instagram links in the footer of every page

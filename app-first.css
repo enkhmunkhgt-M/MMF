@@ -926,3 +926,9 @@ path[data-grow-principal] { stroke-dasharray: 2 4; }
 @media (max-width: 620px) {
   .laf-faq .laf-q .a p, .laf-faq .laf-q .a ul { padding-right: 8px; }
 }
+
+/* Footer social links */
+.laf-social{display:flex;gap:10px;margin-top:18px}
+.laf-social a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);color:var(--muted);background:var(--surface);transition:color .15s,border-color .15s}
+.laf-social a:hover{color:var(--accent,var(--indigo));border-color:currentColor}
+.laf-social a:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
