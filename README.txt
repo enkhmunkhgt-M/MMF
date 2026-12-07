@@ -56,7 +56,7 @@ All text is directly in the .html files. Open them in any code editor,
 change the text, save, and upload the changed file again.
 
 The "Вэбээр бүртгүүлэх" button (index.html and about.html) points to the
-web app sign-in page. If a direct sign-up link exists, put it there.
+web app sign-up page: https://mmf.moneymarket.mn/sign-up
 
 
 CHANGES 4 Dec 2026
