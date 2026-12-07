@@ -571,8 +571,17 @@ a:hover { color: var(--navy); }
   display: flex; align-items: center; gap: 72px; width: max-content;
   animation: laf-marquee 40s linear infinite;
 }
-.laf-logos-track img { height: 30px; opacity: .55; filter: grayscale(1); transition: opacity .25s, filter .25s; }
-.laf-logos-track img:hover { opacity: 1; filter: none; }
+.laf-logos-track img { display: block; width: auto; opacity: .75; transition: opacity .25s; }
+.laf-logos-track img.lg-w { height: 40px; }   /* wide wordmarks */
+.laf-logos-track img.lg-sq { height: 56px; }  /* square marks */
+.laf-logos-track img.lg-xw { height: 50px; }  /* very wide lockups */
+@media (max-width: 720px) {
+  .laf-logos-track { gap: 48px; }
+  .laf-logos-track img.lg-w { height: 32px; }
+  .laf-logos-track img.lg-sq { height: 44px; }
+  .laf-logos-track img.lg-xw { height: 40px; }
+}
+.laf-logos-track img:hover { opacity: 1; }
 
 /* ---------- FAQ ---------- */
 .laf-faq { padding: 0 0 130px; }
