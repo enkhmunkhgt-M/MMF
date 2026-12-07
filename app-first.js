@@ -82,8 +82,8 @@
       el.className = 'laf-tick';
       const dot = document.createElement('span'); dot.className = 'dot';
       const code = document.createElement('b'); code.textContent = it.code;
-      const rate = document.createElement('span'); rate.className = 'rate'; rate.textContent = it.rate.toFixed(1) + '%';
-      el.append(dot, code, rate);
+      // Codes only — interest rates are not shown publicly (FRC requirement).
+      el.append(dot, code);
       return el;
     };
     let lastKey = '';
