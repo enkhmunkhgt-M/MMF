@@ -1,0 +1,41 @@
+# ═══════════════════════════════════════════════════════════════
+#  moneymarket.mn — redirects
+#  Old Wix page addresses (still in Google results) → new pages.
+#  Keep any cPanel-generated lines (e.g. "# php -- BEGIN cPanel-generated
+#  handler") BELOW this block.
+# ═══════════════════════════════════════════════════════════════
+
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Never touch SSL validation files (AutoSSL / Let's Encrypt)
+RewriteRule ^\.well-known/ - [L]
+
+# www → moneymarket.mn (one address for Google)
+RewriteCond %{HTTP_HOST} ^www\.moneymarket\.mn$ [NC]
+RewriteRule ^(.*)$ https://moneymarket.mn/$1 [R=301,L]
+
+# Short addresses: /about → about.html etc.
+RewriteRule ^(about|benchmark|privacy)/?$ /$1.html [R=301,L,NC]
+
+# Old Wix pages → new pages
+RewriteRule ^(about-us|aboutus|bidnii-tukhai|company|contact|contact-us)/?$ /about.html [R=301,L,NC]
+RewriteRule ^(benchmark-1|benchmarks|bench-mark)/?$ /benchmark.html [R=301,L,NC]
+RewriteRule ^(privacy-policy|privacypolicy|nuutslal|terms|terms-and-conditions)/?$ /privacy.html [R=301,L,NC]
+RewriteRule ^(products?|buteegdehuun|buteegdekhuun|services?)/?$ /#products [R=301,L,NE,NC]
+RewriteRule ^(faq|faqs|asuult|asuult-hariult)/?$ /#faq [R=301,L,NE,NC]
+RewriteRule ^(repo)/?$ /#repo [R=301,L,NE,NC]
+RewriteRule ^(loan|loans|zeel)/?$ /#loan [R=301,L,NE,NC]
+
+# Wix language versions /en/…, /mn/… → home
+RewriteRule ^(en|mn)(/.*)?$ / [R=301,L,NC]
+
+# Any other old address that no longer exists → home
+# (302 so it can be changed later without browsers remembering it)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ / [R=302,L]
+</IfModule>
