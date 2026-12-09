@@ -14,9 +14,9 @@ RewriteEngine On
 # Never touch SSL validation files (AutoSSL / Let's Encrypt)
 RewriteRule ^\.well-known/ - [L]
 
-# www → moneymarket.mn (one address for Google)
-RewriteCond %{HTTP_HOST} ^www\.moneymarket\.mn$ [NC]
-RewriteRule ^(.*)$ https://moneymarket.mn/$1 [R=301,L]
+# NOTE: no www → apex redirect. Inside the office network moneymarket.mn
+# resolves to the Active Directory domain controller, so staff must be able
+# to use www.moneymarket.mn directly. Google is steered by <link rel=canonical>.
 
 # /index.html → / (clean address for the home page)
 RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
