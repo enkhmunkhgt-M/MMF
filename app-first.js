@@ -152,7 +152,18 @@
     ORDER.forEach(derive);
     const BANK_NET = BANK_GROSS * TAX;
 
-    const W = 720, H = 250;
+    /* The SVG is drawn in its real pixel width (viewBox = rendered size), so
+       circles stay round and lines are not stretched on wide screens. */
+    let W = 720;
+    let H = 250;
+    const PAD_R = 12;              // room for the end-point halo
+    const chartSvg = plot.querySelector('.laf-grow-chart svg');
+    const fitWidth = () => {
+      const r = chartSvg ? chartSvg.getBoundingClientRect() : null;
+      if (r && r.width > 0) W = Math.round(r.width);
+      if (r && r.height > 0) H = Math.round(r.height);
+      if (chartSvg) chartSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    };
     const el = (q) => plot.querySelector(q);
     const range = el('#lafGrowAmount');
     const outTotal = el('[data-grow-total]');
@@ -276,7 +287,8 @@
       const peak = Math.max.apply(null, ORDER.map((k) => at(p, PRODS[k].net, years)).concat([bankFinal]));
       const top = base + (peak - base) * 1.08;
 
-      const x = (t) => (t / years) * W;
+      fitWidth();
+      const x = (t) => (t / years) * (W - PAD_R);
       const y = (v) => H - ((v - base) / (top - base)) * (H - 10) - 5;
       const steps = 72;
       const pts = (rate) => {
@@ -444,6 +456,14 @@
       render(true);
     }));
     window.addEventListener('tweakchange', () => render(false));
+    if (chartSvg && 'ResizeObserver' in window) {
+      let lastW = "";
+      new ResizeObserver(() => {
+        const r = chartSvg.getBoundingClientRect();
+        const k = Math.round(r.width) + 'x' + Math.round(r.height);
+        if (r.width && k !== lastW) { lastW = k; render(false); }
+      }).observe(chartSvg);
+    }
 
     /* Footer links name individual instruments — make them land on that
        instrument rather than all three dumping into the same default view. */
